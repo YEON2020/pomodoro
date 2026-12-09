@@ -99,66 +99,49 @@
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 12px); padding: 11px 16px; border-radius: 999px; background: var(--card); color: var(--ink); font-size: 12px; opacity: 0; pointer-events: none; transition: .25s; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Dark, spacious layout based on the supplied timer mockup. */
-    body { background: var(--paper); color: var(--ink); padding: 38px 34px; }
-    .app { width: min(100%, 1500px); min-height: calc(100vh - 76px); padding: clamp(28px, 5vw, 78px); border-radius: 30px; background: #1a1e23; }
-    header { display: none; }
-    main { flex: 1; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); gap: clamp(36px, 8vw, 120px); padding: 0 0 0 2%; }
+    body { padding: clamp(24px, 3.64vw, 58px) 5% 18px; }
+    .app { width: min(100%, 1500px); align-self: flex-start; padding: clamp(32px, 3.64vw, 58px); border-radius: 30px; background: #1a1e23; }
+    header, .session-count, .today-focus-badge, .focus-session-dots, footer { display: none; }
+    main { grid-template-columns: minmax(0, 1fr) minmax(260px, 28.2%); gap: clamp(28px, 4.4vw, 70px); padding: 0; }
     .timer-panel { display: flex; flex-direction: column; align-items: center; }
-    .eyebrow, .mode-tabs, .phase, .session-count { display: none; }
-    .focus-durations { order: 0; margin: 0 0 22px; }
-    .duration-button { border-color: #505763; color: #dce1e8; }
-    .duration-button.active { color: var(--accent-ink); }
-    .clock-wrap { order: 1; width: min(100%, 480px); }
-    .track, .progress { stroke-width: 2.8; }
-    .track { stroke: #353b45; }
-    .time { font-size: clamp(76px, 9vw, 128px); font-weight: 650; letter-spacing: -.045em; }
-    .controls { order: 2; margin-top: 34px; }
-    #startButton { order: 0; }
-    #resetButton { order: 1; }
-    .primary { min-width: 225px; height: 82px; background: var(--accent); color: var(--accent-ink); font-size: 30px; box-shadow: none; }
-    .secondary { width: auto; min-width: 150px; height: 72px; padding: 0 28px; border: 0; border-radius: 999px; background: #2a303a; color: #e4e8ee; font-size: 22px; font-weight: 700; }
+    .eyebrow { margin: 0 0 12px; font-size: 17px; line-height: 24px; letter-spacing: .04em; }
+    .mode-tabs, .focus-durations { display: flex; justify-content: center; gap: 8px; }
+    .mode-tabs { background: transparent; padding: 0; margin: 0 0 7px; }
+    .focus-durations { margin: 0 0 22px; }
+    .mode-tab, .duration-button { border: 1px solid #505763; background: #2a303a; color: #e4e8ee; font-size: 14px; font-weight: 700; }
+    .mode-tab { min-height: 40px; }
+    .duration-button { min-width: 66px; min-height: 40px; }
+    .mode-tab.active, .duration-button.active { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+    .clock-wrap { width: min(100%, 430px); }
+    .track, .progress { stroke-width: 5.3; }
+    .time { font-size: clamp(64px, 7.5vw, 116px); font-weight: 750; letter-spacing: -.015em; }
+    .phase { margin-top: 8px; font-size: 15px; line-height: 20px; }
+    .controls { width: 100%; gap: clamp(12px, 1.75vw, 28px); margin-top: 16px; }
+    .primary { width: min(55%, 232px); min-width: 0; height: 88px; padding: 0 12px; font-size: 36px; box-shadow: none; }
+    .secondary { width: min(37%, 156px); height: 56px; padding: 0 12px; border-color: #505763; border-radius: 999px; background: #2a303a; color: #e4e8ee; font-size: 25px; font-weight: 700; }
     .secondary svg, #skipButton { display: none; }
     .secondary:hover { background: #373e49; }
-    #resetButton:hover { border: 1px solid var(--accent); }
-    .side-panel { align-self: center; min-height: 660px; padding: 34px; border-radius: 24px; background: var(--card); }
-    .card { flex: 1; display: flex; flex-direction: column; padding: 0; border: 0; background: transparent; }
-    .card-title { justify-content: center; margin: 0 0 30px; font-size: 30px; color: #f8f9ff; }
-    .today-total { display: none; }
-    .record-list { display: grid; gap: 22px; }
-    .record-item { min-height: 105px; display: flex; align-items: center; padding: 0 22px; border-radius: 15px; background: #2a303a; color: #f7f8fc; font-size: 17px; }
-    .record-item.empty { color: transparent; }
-    .task-input, .task-note, .quote-card { display: none; }
-    footer { display: none; }
-    @media (max-width: 700px) {
+    .side-panel { padding: clamp(24px, 2.07vw, 33px); border-radius: 20px; background: var(--card); }
+    .card { padding: 0; border: 0; background: transparent; }
+    .card-title { justify-content: center; margin: 3px 0 30px; font-size: clamp(24px, 2.15vw, 34px); line-height: 46px; }
+    .today-total, .task-input, .task-note, .quote-card { display: none; }
+    .record-list { display: grid; gap: 25px; }
+    .record-item { min-height: 93px; display: flex; align-items: center; padding: 0 16px; border-radius: 15px; background: #2a303a; font-size: 16px; }
+    .record-item.empty { color: var(--muted); }
+    @media (max-width: 800px) {
       body { padding: 14px; }
-      .app { min-height: calc(100vh - 28px); padding: 26px 18px; border-radius: 22px; }
-      main { display: flex; flex-direction: column; gap: 34px; padding: 0; }
+      .app { padding: 28px 16px; border-radius: 22px; }
+      main { display: flex; flex-direction: column; gap: 32px; }
       .timer-panel { width: 100%; }
       .focus-durations { margin-bottom: 16px; }
-      .clock-wrap { width: min(78vw, 340px); }
-      .time { font-size: clamp(72px, 19vw, 96px); }
-      .controls { gap: 10px; margin-top: 20px; }
-      .primary { min-width: 150px; height: 60px; font-size: 23px; }
-      .secondary { min-width: 110px; height: 56px; font-size: 18px; }
-      .side-panel { width: min(100%, 430px); min-height: auto; padding: 24px; }
-      .card-title { margin-bottom: 20px; font-size: 23px; }
-      .record-list { gap: 12px; }
-      .record-item { min-height: 68px; }
-    }
-    @media (max-width: 700px) {
-      body { padding: 22px 18px 20px; }
-      header { padding-bottom: 11px; }
-      main { display: flex; flex-direction: column; gap: 35px; padding: 25px 0 30px; }
-      .timer-panel { width: 100%; }
-      .mode-tabs { margin: 16px 0 17px; }
-      .clock-wrap { width: min(78vw, 320px); }
-      .time { font-size: clamp(75px, 20vw, 94px); }
-      .controls { margin-top: 17px; }
-      .session-count { margin-top: 21px; }
+      .clock-wrap { width: min(100%, 340px); }
+      .time { font-size: clamp(56px, 17vw, 92px); }
+      .primary { height: 62px; font-size: 25px; }
+      .secondary { height: 48px; font-size: 18px; }
       .side-panel { width: min(100%, 430px); }
-      .card { padding: 21px; }
-      footer { padding-top: 4px; }
+      .card-title { margin-bottom: 18px; line-height: 34px; }
+      .record-list { gap: 12px; }
+      .record-item { min-height: 62px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
   </style>
@@ -177,30 +160,31 @@
     </header>
     <main>
       <section class="timer-panel" aria-label="뽀모도로 타이머">
-        <div class="eyebrow">FOCUS · REST · REPEAT</div>
+        <h1 class="eyebrow">뽀모도로 타이머</h1>
         <nav class="mode-tabs" aria-label="타이머 모드">
-          <button class="mode-tab active" data-mode="focus">집중</button>
-          <button class="mode-tab" data-mode="short">짧은 휴식</button>
-          <button class="mode-tab" data-mode="long">긴 휴식</button>
+          <button class="mode-tab active" data-mode="focus">집중 25분</button>
+          <button class="mode-tab" data-mode="short">휴식 5분</button>
         </nav>
         <div class="focus-durations" role="group" aria-label="집중 시간">
           <button class="duration-button" type="button" data-focus-minutes="15" aria-pressed="false">15분</button>
           <button class="duration-button active" type="button" data-focus-minutes="25" aria-pressed="true">25분</button>
           <button class="duration-button" type="button" data-focus-minutes="50" aria-pressed="false">50분</button>
-        </div>        <div class="clock-wrap">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="47"/><circle class="progress" id="progress" cx="50" cy="50" r="47"/></svg>
-          <div class="clock-content"><div class="time" id="time" role="timer" aria-live="off">25:00</div><div class="today-focus-badge" id="todayFocusBadge" aria-live="polite">오늘 집중 0회</div><div class="focus-session-dots" id="focusSessionDots" aria-label="오늘 완료한 집중 세션"></div><div class="phase" id="phase">차분하게, 하나씩 해봐요</div></div>
         </div>
+        <div class="clock-wrap">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="47"/><circle class="progress" id="progress" cx="50" cy="50" r="47"/></svg>
+          <div class="clock-content"><div class="time" id="time" role="timer" aria-live="off">25:00</div><div class="today-focus-badge" id="todayFocusBadge" aria-live="polite">오늘 집중 0회</div><div class="focus-session-dots" id="focusSessionDots" aria-label="오늘 완료한 집중 세션"></div></div>
+        </div>
+        <div class="phase" id="phase">대기 중</div>
         <div class="controls">
+          <button class="primary" id="startButton">시작</button>
           <button class="secondary" id="resetButton" aria-label="타이머 초기화" title="초기화"><svg viewBox="0 0 24 24" fill="none"><path d="M3.8 11a8.3 8.3 0 1 1 .7 4.6M3.8 11V5.5M3.8 11h5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>초기화</button>
-          <button class="primary" id="startButton">시작하기</button>
           <button class="secondary" id="skipButton" aria-label="다음 단계로 건너뛰기" title="건너뛰기"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5 15 12 5 18.5v-13ZM18.5 5v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="session-count"><span id="cycleLabel">오늘의 세션</span><span class="dots" id="dots" aria-hidden="true"></span></div>
       </section>
       <aside class="side-panel">
         <section class="card">
-          <h2 class="card-title">오늘의 기록<span class="today-total" id="focusTotal"></span></h2>
+          <h2 class="card-title">완료한 세션<span class="today-total" id="focusTotal"></span></h2>
           <div class="record-list" id="recordList" aria-live="polite"></div>
         </section>
       </aside>
@@ -221,15 +205,9 @@
   <script>
     (() => {
       const defaults = { focus: 25, short: 5, long: 15 };
-      const quotes = [
-        ['위대한 일은 작은 일들이 모여 이루어진다.', '빈센트 반 고흐'],
-        ['시작이 반이다.', '아리스토텔레스'],
-        ['천천히 가도 괜찮아요. 멈추지만 않는다면.', '공자'],
-        ['집중은 지금 여기에 머무는 힘이에요.', '오늘의 문장']
-      ];
       const $ = id => document.getElementById(id);
       const testMode = new URLSearchParams(location.search).has('test');
-      let settings = { ...defaults }, mode = 'focus', remaining = testMode ? 10 : 25 * 60;
+      let settings = { ...defaults }, mode = 'focus', remaining;
       let running = false, endAt = 0, ticker = null, completed = 0, toastTimer = null;
       const circumference = 2 * Math.PI * 47;
       const getTodayKey = () => new Date().toLocaleDateString('sv-SE');
@@ -240,12 +218,12 @@
         if (savedSettings) settings = { ...defaults, ...savedSettings };
         const savedStats = JSON.parse(localStorage.getItem('pomodoro.stats'));
         if (savedStats?.date === todayKey) stats = { ...stats, ...savedStats, records: savedStats.records || [] };
-        const task = localStorage.getItem('pomodoro.task');
         if (task) $('taskInput').value = task;
       } catch (_) { /* Private browsing may block storage; the timer still works. */ }
       $('progress').style.strokeDasharray = circumference;
       const modeName = { focus: '집중', short: '짧은 휴식', long: '긴 휴식' };
       const duration = key => testMode ? 10 : settings[key] * 60;
+      remaining = duration(mode);
       function refreshTodayStatsIfNeeded() {
         const currentDate = getTodayKey();
         if (currentDate === todayKey) return;
@@ -264,8 +242,8 @@
         const mins = Math.floor(remaining / 60), secs = remaining % 60;
         const clock = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         $('time').textContent = clock;
-        $('phase').textContent = running ? (mode === 'focus' ? '한 가지에만 마음을 모아봐요' : '잠시 쉬어가도 괜찮아요') : (mode === 'focus' ? '차분하게, 하나씩 해봐요' : '잠시 쉬면서 에너지를 채워요');
-        $('startButton').textContent = running ? '일시정지' : '시작하기';
+        $('phase').textContent = running ? (mode === 'focus' ? '집중 중' : '휴식 중') : (remaining === duration(mode) ? '대기 중' : '일시정지 중');
+        $('startButton').textContent = running ? '일시정지' : '시작';
         $('progress').style.strokeDashoffset = circumference * (1 - remaining / duration(mode));
         $('progress').style.stroke = mode === 'focus' ? 'var(--accent)' : 'var(--sage)';
         document.querySelectorAll('.duration-button').forEach(btn => {
@@ -273,7 +251,10 @@
           btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', active); btn.disabled = running;
         });
         document.querySelectorAll('.mode-tab').forEach(btn => {
-          const active = btn.dataset.mode === mode;
+          const tabMode = btn.dataset.mode;
+          const active = tabMode === (mode === 'long' ? 'short' : mode);
+          const restMode = mode === 'long' ? 'long' : 'short';
+          btn.textContent = tabMode === 'focus' ? `집중 ${settings.focus}분` : `휴식 ${settings[restMode]}분`;
           btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', active);
         });
         $('todayCount').textContent = stats.sessions;
@@ -292,6 +273,7 @@
         const records = stats.records.slice(-4).reverse();
         $('recordList').innerHTML = Array.from({ length: 4 }, (_, i) => {
           const record = records[i];
+          if (!records.length && i === 0) return '<div class="record-item empty">아직 완료한 세션이 없습니다.</div>';
           if (!record) return '<div class="record-item empty" aria-hidden="true">&nbsp;</div>';
           const time = new Date(record.completedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
           return `<div class="record-item">${time} · 집중 ${record.focusMinutes}분</div>`;
@@ -377,11 +359,7 @@
         try { localStorage.setItem('pomodoro.settings', JSON.stringify(settings)); } catch (_) {}
         stop(); remaining = duration(mode); render(); $('settingsDialog').close(); showToast('타이머 설정을 저장했어요.');
       });
-      $('taskInput').addEventListener('input', event => { try { localStorage.setItem('pomodoro.task', event.target.value); } catch (_) {} });
       document.addEventListener('visibilitychange', () => { if (running) tick(); });
-      window.addEventListener('storage', event => { if (event.key === 'pomodoro.task') $('taskInput').value = event.newValue || ''; });
-      const quote = quotes[Math.floor(Math.random() * quotes.length)];
-      $('quote').textContent = quote[0]; $('quoteAuthor').textContent = `— ${quote[1]}`;
       render();
       scheduleMidnightRefresh();
     })();
