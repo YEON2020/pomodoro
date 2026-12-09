@@ -130,6 +130,7 @@
     .secondary { width: auto; min-width: 150px; height: 72px; padding: 0 28px; border: 0; border-radius: 999px; background: #344575; color: #e0e7fa; font-size: 22px; font-weight: 700; }
     .secondary svg, #skipButton { display: none; }
     .secondary:hover { background: #405487; }
+    #resetButton:hover { border: 1px solid var(--accent); }
     .side-panel { align-self: center; min-height: 660px; padding: 34px; border-radius: 24px; background: #293765; }
     .card { flex: 1; display: flex; flex-direction: column; padding: 0; border: 0; background: transparent; }
     .card-title { justify-content: center; margin: 0 0 30px; font-size: 30px; color: #f8f9ff; }
@@ -201,7 +202,7 @@
           <div class="clock-content"><div class="time" id="time" role="timer" aria-live="off">25:00</div><div class="today-focus-badge" id="todayFocusBadge" aria-live="polite">오늘 집중 0회</div><div class="focus-session-dots" id="focusSessionDots" aria-label="오늘 완료한 집중 세션"></div><div class="phase" id="phase">차분하게, 하나씩 해봐요</div></div>
         </div>
         <div class="controls">
-          <button class="secondary" id="resetButton" aria-label="타이머 초기화" title="초기화"><svg viewBox="0 0 24 24" fill="none"><path d="M3.8 11a8.3 8.3 0 1 1 .7 4.6M3.8 11V5.5M3.8 11h5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="secondary" id="resetButton" aria-label="타이머 초기화" title="초기화"><svg viewBox="0 0 24 24" fill="none"><path d="M3.8 11a8.3 8.3 0 1 1 .7 4.6M3.8 11V5.5M3.8 11h5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>초기화</button>
           <button class="primary" id="startButton">시작하기</button>
           <button class="secondary" id="skipButton" aria-label="다음 단계로 건너뛰기" title="건너뛰기"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5 15 12 5 18.5v-13ZM18.5 5v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
