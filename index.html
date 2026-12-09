@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151d38">
+  <meta name="theme-color" content="#101214">
   <title>뽀모도로 — 집중의 리듬</title>
   <style>
     :root {
       color-scheme: dark;
-      --paper: #151d38;
+      --paper: #101214;
       --ink: #f7f8fc;
-      --muted: #aeb9d8;
-      --line: #394976;
-      --accent-ink: #1d294d;
-      --accent: #ffa13e;
-      --accent-dark: #f28c2c;
-      --sage: #899bd0;
-      --card: #293765;
+      --muted: #b8bec8;
+      --line: #454c58;
+      --accent-ink: #1a1e23;
+      --accent: #ffba66;
+      --accent-dark: #ffc780;
+      --sage: #a3adb9;
+      --card: #22252e;
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -29,7 +29,7 @@
     .app { width: min(100%, 980px); display: flex; flex-direction: column; }
     header { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 26px; }
     .brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 750; letter-spacing: -.04em; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: #293765; color: var(--accent); }
+    .brand-mark { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: var(--card); color: var(--accent); }
     .brand-mark svg { width: 19px; }
     .header-right { display: flex; align-items: center; gap: 12px; }
     .streak { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
@@ -40,7 +40,7 @@
     main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); align-items: center; gap: clamp(30px, 7vw, 90px); padding: 22px 5.5% 50px; }
     .timer-panel { text-align: center; }
     .eyebrow { color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
-    .mode-tabs { display: inline-flex; gap: 4px; padding: 5px; background: #253256; border-radius: 999px; margin: 18px 0 29px; }
+    .mode-tabs { display: inline-flex; gap: 4px; padding: 5px; background: #252a32; border-radius: 999px; margin: 18px 0 29px; }
     .mode-tab { border: 0; background: transparent; color: var(--muted); cursor: pointer; border-radius: 999px; padding: 10px 16px; font-size: 12px; font-weight: 650; transition: all .2s; }
     .mode-tab.active { background: var(--card); color: var(--ink); box-shadow: 0 2px 7px #0003; }
     .focus-durations { display: flex; justify-content: center; gap: 8px; margin: -18px 0 14px; }
@@ -50,13 +50,13 @@
     .clock-wrap { width: min(100%, 360px); aspect-ratio: 1; margin: 0 auto; position: relative; display: grid; place-items: center; }
     .clock-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
     .track, .progress { fill: none; stroke-width: 3; }
-    .track { stroke: #354570; }
+    .track { stroke: #353b45; }
     .progress { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .35s linear, stroke .25s; }
     .clock-content { position: relative; margin-top: -2px; }
     .time { font-size: clamp(74px, 11vw, 102px); font-variant-numeric: tabular-nums; letter-spacing: -.075em; line-height: 1; font-weight: 560; }
     .focus-session-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 8px; margin: 9px auto 0; max-width: 240px; }
     .focus-session-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--accent); }
-    .today-focus-badge { display: table; margin: 14px auto 0; padding: 7px 13px; border-radius: 999px; background: var(--accent); color: #1d294d; font-size: 13px; font-weight: 750; }
+    .today-focus-badge { display: table; margin: 14px auto 0; padding: 7px 13px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 750; }
     .today-focus-badge.pop { animation: badge-pop .42s cubic-bezier(.2, 1.6, .4, 1); }
     @keyframes badge-pop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
     .phase { color: var(--muted); margin-top: 13px; font-size: 13px; }
@@ -64,7 +64,7 @@
     .primary { min-width: 144px; height: 51px; padding: 0 27px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 730; cursor: pointer; box-shadow: 0 7px 18px #0004; transition: transform .18s, background .18s; }
     .primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
     .secondary { width: 47px; height: 47px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
-    .secondary:hover { background: #293765; }
+    .secondary:hover { background: var(--card); }
     .secondary svg { width: 17px; height: 17px; }
     .session-count { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 25px; color: var(--muted); font-size: 11px; }
     .dots { display: flex; gap: 5px; }
@@ -72,14 +72,14 @@
     .dot.done { background: var(--accent); }
     .dot.current { outline: 1px solid var(--accent); outline-offset: 2px; }
     .side-panel { display: flex; flex-direction: column; gap: 16px; }
-    .card { padding: 24px 25px; border: 1px solid #253256; border-radius: 20px; background: var(--card); }
+    .card { padding: 24px 25px; border: 1px solid #252a32; border-radius: 20px; background: var(--card); }
     .card-title { display: flex; justify-content: space-between; align-items: center; margin: 0 0 19px; font-size: 14px; font-weight: 750; }
     .today-total { font-size: 11px; font-weight: 550; color: var(--muted); }
-    .task-input { width: 100%; height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: #293765; font-size: 13px; transition: border .2s; }
+    .task-input { width: 100%; height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: var(--card); font-size: 13px; transition: border .2s; }
     .task-input:focus { border-color: var(--accent); }
     .task-input::placeholder { color: var(--muted); }
     .task-note { color: var(--muted); font-size: 11px; margin: 10px 2px 0; }
-    .quote-card { background: #253256; border-color: #253256; padding: 23px 25px; }
+    .quote-card { background: #252a32; border-color: #252a32; padding: 23px 25px; }
     .quote-mark { color: var(--sage); font-family: Georgia, serif; font-size: 31px; line-height: .7; }
     .quote { margin: 9px 0 0; font-size: 13px; line-height: 1.75; color: var(--ink); }
     .quote-author { margin-top: 9px; color: var(--muted); font-size: 10px; }
@@ -100,33 +100,33 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* Dark, spacious layout based on the supplied timer mockup. */
-    body { background: #151d38; color: var(--ink); padding: 38px 34px; }
-    .app { width: min(100%, 1500px); min-height: calc(100vh - 76px); padding: clamp(28px, 5vw, 78px); border-radius: 30px; background: #1d294d; }
+    body { background: var(--paper); color: var(--ink); padding: 38px 34px; }
+    .app { width: min(100%, 1500px); min-height: calc(100vh - 76px); padding: clamp(28px, 5vw, 78px); border-radius: 30px; background: #1a1e23; }
     header { display: none; }
     main { flex: 1; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); gap: clamp(36px, 8vw, 120px); padding: 0 0 0 2%; }
     .timer-panel { display: flex; flex-direction: column; align-items: center; }
     .eyebrow, .mode-tabs, .phase, .session-count { display: none; }
     .focus-durations { order: 0; margin: 0 0 22px; }
-    .duration-button { border-color: #435582; color: #d5def7; }
-    .duration-button.active { color: #1d294d; }
+    .duration-button { border-color: #505763; color: #dce1e8; }
+    .duration-button.active { color: var(--accent-ink); }
     .clock-wrap { order: 1; width: min(100%, 480px); }
     .track, .progress { stroke-width: 2.8; }
-    .track { stroke: #354570; }
+    .track { stroke: #353b45; }
     .time { font-size: clamp(76px, 9vw, 128px); font-weight: 650; letter-spacing: -.045em; }
     .controls { order: 2; margin-top: 34px; }
     #startButton { order: 0; }
     #resetButton { order: 1; }
-    .primary { min-width: 225px; height: 82px; background: var(--accent); color: #1d294d; font-size: 30px; box-shadow: none; }
-    .secondary { width: auto; min-width: 150px; height: 72px; padding: 0 28px; border: 0; border-radius: 999px; background: #344575; color: #e0e7fa; font-size: 22px; font-weight: 700; }
+    .primary { min-width: 225px; height: 82px; background: var(--accent); color: var(--accent-ink); font-size: 30px; box-shadow: none; }
+    .secondary { width: auto; min-width: 150px; height: 72px; padding: 0 28px; border: 0; border-radius: 999px; background: #2a303a; color: #e4e8ee; font-size: 22px; font-weight: 700; }
     .secondary svg, #skipButton { display: none; }
-    .secondary:hover { background: #405487; }
+    .secondary:hover { background: #373e49; }
     #resetButton:hover { border: 1px solid var(--accent); }
-    .side-panel { align-self: center; min-height: 660px; padding: 34px; border-radius: 24px; background: #293765; }
+    .side-panel { align-self: center; min-height: 660px; padding: 34px; border-radius: 24px; background: var(--card); }
     .card { flex: 1; display: flex; flex-direction: column; padding: 0; border: 0; background: transparent; }
     .card-title { justify-content: center; margin: 0 0 30px; font-size: 30px; color: #f8f9ff; }
     .today-total { display: none; }
     .record-list { display: grid; gap: 22px; }
-    .record-item { min-height: 105px; display: flex; align-items: center; padding: 0 22px; border-radius: 15px; background: #354777; color: #f7f8fc; font-size: 17px; }
+    .record-item { min-height: 105px; display: flex; align-items: center; padding: 0 22px; border-radius: 15px; background: #2a303a; color: #f7f8fc; font-size: 17px; }
     .record-item.empty { color: transparent; }
     .task-input, .task-note, .quote-card { display: none; }
     footer { display: none; }
